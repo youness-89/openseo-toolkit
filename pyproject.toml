@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "openseo-toolkit"
+version = "0.2.0"
+description = "A small, dependency-free SEO audit command-line tool"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+authors = [{ name = "OpenSEO Toolkit contributors" }]
+keywords = ["seo", "audit", "crawler", "wordpress", "html"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Topic :: Internet :: WWW/HTTP",
+]
+
+[project.urls]
+Homepage = "https://github.com/chemtakdp-byte/openseo-toolkit"
+Issues = "https://github.com/chemtakdp-byte/openseo-toolkit/issues"
+
+[project.scripts]
+openseo = "openseo:main"
+
+[tool.setuptools]
+py-modules = ["openseo"]

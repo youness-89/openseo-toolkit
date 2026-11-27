@@ -2,6 +2,20 @@
 
 ## Unreleased
 
-- Initial single-page HTML SEO audit CLI.
-- JSON report output and basic unit test.
-- Project documentation and MIT license.
+### Added
+
+- Breadth-first multi-page crawling (up to 25 pages) with robots.txt checks and request delays.
+- CSV output and responsive, self-contained HTML reports.
+- Tests for parsing, exports, crawl limits and localhost HTTP requests.
+- Installable CLI metadata in `pyproject.toml`.
+
+### Improved
+
+- Detection of selected SEO metadata and clearer network error handling.
+- Basic CSV formula-injection protection for exported page data.
+- Documentation for responsible crawling and report formats.
+
+## Initial prototype
+
+- Single-page HTML SEO audit CLI and JSON output.
+- Initial unit tests and MIT license.

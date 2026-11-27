@@ -9,3 +9,6 @@ build/
 dist/
 *.egg-info/
 report.json
+report.csv
+report.html
+.DS_Store
