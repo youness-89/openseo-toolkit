@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.2.0 - 2026-11-27
+
 ### Added
 
 - Breadth-first multi-page crawling (up to 25 pages) with robots.txt checks and request delays.
