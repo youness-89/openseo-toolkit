@@ -8,6 +8,7 @@
 - CSV output and responsive, self-contained HTML reports.
 - Tests for parsing, exports, crawl limits and localhost HTTP requests.
 - Installable CLI metadata in `pyproject.toml`.
+- Manually triggered GitHub Actions workflow to produce reports for authorized public websites.
 
 ### Improved
 

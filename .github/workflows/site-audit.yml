@@ -1,0 +1,52 @@
+name: Manual website audit
+
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: 'Public website to audit (only sites you own or have permission to scan)'
+        required: true
+        default: 'https://www.linavegan.com/'
+        type: string
+      max_pages:
+        description: 'Maximum number of page requests'
+        required: true
+        default: '5'
+        type: choice
+        options:
+          - '5'
+          - '10'
+          - '20'
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run a polite crawl
+        env:
+          AUDIT_URL: ${{ inputs.url }}
+          MAX_PAGES: ${{ inputs.max_pages }}
+        run: |
+          python openseo.py "$AUDIT_URL" --max-pages "$MAX_PAGES" --delay 2 --format json --output report.json
+      - name: Create HTML and CSV from the same crawl
+        run: |
+          python -c 'import json; from pathlib import Path; from openseo import render_html, render_csv; report = json.loads(Path("report.json").read_text(encoding="utf-8")); Path("report.html").write_text(render_html(report), encoding="utf-8"); Path("report.csv").write_text(render_csv(report), encoding="utf-8")'
+      - name: Upload audit reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: openseo-reports
+          path: |
+            report.json
+            report.html
+            report.csv
+          if-no-files-found: warn
+          retention-days: 7

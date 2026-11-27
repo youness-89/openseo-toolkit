@@ -97,6 +97,16 @@ python -m unittest discover -v
 
 GitHub Actions also runs tests on Python 3.10, 3.11, 3.12 and 3.13 after pushes and pull requests.
 
+### Run an audit without installing Python
+
+Repository maintainers can use the [**Manual website audit** workflow](https://github.com/chemtakdp-byte/openseo-toolkit/actions/workflows/site-audit.yml):
+
+1. Select **Run workflow** on the default branch.
+2. Enter the public website URL you have permission to audit and choose 5, 10 or 20 pages.
+3. After the run finishes, download the **openseo-reports** artifact (HTML, CSV, JSON).
+
+The workflow crawls **once** with a 2-second delay between page requests, generates all three formats from the same crawl, and keeps artifacts for seven days. Since the repository is public, **do not submit private or confidential website data**. This workflow only runs when a maintainer manually starts it; it is not scheduled.
+
 ## Contributing
 
 Issues, reproducible bug reports, small improvements, translations and tests are welcome. Please see [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md). Do not publish credentials or private site data.

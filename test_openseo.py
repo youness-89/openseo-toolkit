@@ -12,6 +12,7 @@ from openseo import (
     audit,
     crawl,
     fetch_html,
+    main,
     normalized_url,
     render_csv,
     render_html,
@@ -190,6 +191,14 @@ class LocalIntegrationTests(unittest.TestCase):
     def test_rejects_non_html_response(self):
         with self.assertRaisesRegex(ValueError, "Expected an HTML page"):
             fetch_html(self.base + "/json")
+
+    def test_cli_crawl_csv_output(self):
+        buffer = io.StringIO()
+        with patch("openseo.time.sleep"), patch("sys.stdout", buffer):
+            main([self.base, "--max-pages", "5", "--delay", "0.25", "--format", "csv"])
+        rows = list(csv.DictReader(io.StringIO(buffer.getvalue())))
+        self.assertEqual(len(rows), 2)
+        self.assertEqual(rows[0]["title"], "Home")
 
 
 if __name__ == "__main__":
