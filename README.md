@@ -8,7 +8,8 @@ A lightweight, open-source command-line SEO auditing tool for websites, includin
 - Count H1 headings.
 - Identify images without an alt attribute (empty alt attributes are allowed for decorative images).
 - List internal and external HTTP(S) links.
-- Export structured JSON reports.
+- Export structured JSON or HTML reports.
+- Extract canonical URL, robots directives and page language.
 - No third-party Python dependencies.
 
 ## Getting started
@@ -27,6 +28,16 @@ Save a report:
 python openseo.py https://example.com --output report.json
 ```
 
+Generate an HTML report:
+
+```bash
+python openseo.py https://example.com --format html --output report.html
+```
+
+## License
+
+MIT. See [LICENSE](LICENSE).
+
 ## Testing
 
 ```bash
@@ -41,7 +52,7 @@ This early version audits one page at a time using server-returned HTML. It does
 
 - Multi-page crawling with rate limits and robots.txt support.
 - Improved error handling and SEO checks.
-- HTML reports and automated tests.
+- Richer HTML reports and broader automated test coverage.
 
 ## Contributing
 
