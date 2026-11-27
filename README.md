@@ -9,7 +9,7 @@ OpenSEO Toolkit is a small, **free and open-source** SEO audit CLI for website o
 
 ## Features
 
-- Check page title, meta description, H1 headings, HTML language, canonical link and robots meta directives.
+- Check the document title (excluding SVG icon titles), meta description, H1 headings, HTML language, canonical link and robots meta directives.
 - List images without an `alt` attribute (an **empty** `alt=""` is valid for decorative images).
 - Distinguish internal and external HTTP(S) links.
 - Audit **one page** or crawl up to **25 pages** on the starting hostname.
@@ -75,6 +75,7 @@ By default, the tool audits **one page** and prints JSON to the terminal. Use `-
 - **JSON** keeps detailed data for every URL. A one-page scan returns a page object; a crawl returns a `pages` list and `errors`/`skipped_by_robots` lists.
 - **CSV** summarizes each scanned page in one row, with counts of links, missing `alt` attributes and potential issues.
 - **HTML** creates a responsive, self-contained report that can be opened locally in a web browser.
+- **JSON** also includes the text of each H1 heading to help investigate repeated headings. The HTML report shows these texts in expandable sections.
 
 "Missing" findings are diagnostic hints, not definitive SEO errors. For instance, a `noindex` meta directive or multiple H1 elements can be intentional.
 

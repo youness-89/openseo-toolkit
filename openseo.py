@@ -44,23 +44,31 @@ class Audit(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.in_title = False
+        self.svg_depth = 0
+        self.found_title = False
         self.title_parts = []
         self.description = ""
         self.canonical = ""
         self.robots = ""
         self.lang = ""
         self.h1_count = 0
+        self.h1_texts = []
+        self.current_h1 = None
         self.images_without_alt = []
         self.links = []
 
     def handle_starttag(self, tag, attributes):
         attrs = dict(attributes)
-        if tag == "title":
+        if tag == "svg":
+            self.svg_depth += 1
+        elif tag == "title" and self.svg_depth == 0 and not self.found_title:
             self.in_title = True
+            self.found_title = True
         elif tag == "html":
             self.lang = attrs.get("lang") or ""
         elif tag == "h1":
             self.h1_count += 1
+            self.current_h1 = []
         elif tag == "img" and "alt" not in attrs:
             self.images_without_alt.append(attrs.get("src") or "[missing src]")
         elif tag == "a" and attrs.get("href"):
@@ -77,10 +85,17 @@ class Audit(HTMLParser):
     def handle_endtag(self, tag):
         if tag == "title":
             self.in_title = False
+        elif tag == "svg":
+            self.svg_depth = max(0, self.svg_depth - 1)
+        elif tag == "h1" and self.current_h1 is not None:
+            self.h1_texts.append("".join(self.current_h1).strip()[:200])
+            self.current_h1 = None
 
     def handle_data(self, data):
         if self.in_title:
             self.title_parts.append(data)
+        if self.current_h1 is not None:
+            self.current_h1.append(data)
 
 
 def audit(html, url):
@@ -115,6 +130,7 @@ def audit(html, url):
         "title": title,
         "meta_description": parser.description,
         "h1_count": parser.h1_count,
+        "h1_texts": parser.h1_texts,
         "canonical": parser.canonical,
         "robots": parser.robots,
         "language": parser.lang,
@@ -259,6 +275,9 @@ def render_html(report):
         url, title = escape(page["url"], quote=True), escape(page["title"] or "(no title)")
         items = "".join("<li>" + escape(issue) + "</li>" for issue in page["issues"])
         issues = "<ul>" + items + "</ul>" if items else "<span class='good'>No issues detected</span>"
+        if page.get("h1_count", 0) > 1:
+            headings = "".join("<li>" + escape(heading) + "</li>" for heading in page.get("h1_texts", []))
+            issues += "<details><summary>View H1 headings</summary><ol>" + headings + "</ol></details>"
         rows.append("<tr><td><a href='" + url + "' rel='noopener noreferrer'>" + url +
                     "</a></td><td>" + title + "</td><td>" + issues + "</td></tr>")
     return """<!doctype html>

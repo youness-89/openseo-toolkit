@@ -46,6 +46,7 @@ class AuditTests(unittest.TestCase):
         self.assertEqual(report["robots"], "noindex, follow")
         self.assertEqual(report["language"], "en")
         self.assertIn("Multiple H1 headings (review manually)", report["issues"])
+        self.assertEqual(report["h1_texts"], ["First", "Second"])
         self.assertIn("Page contains a noindex directive (check intent)", report["issues"])
 
     def test_ignores_non_web_links_and_fragments(self):
@@ -65,6 +66,12 @@ class AuditTests(unittest.TestCase):
         report = audit('<a href="http://localhost:9001/">Other service</a>', "http://localhost:9000/")
         self.assertEqual(report["internal_links"], [])
         self.assertEqual(report["external_links"], ["http://localhost:9001/"])
+
+    def test_svg_titles_do_not_pollute_document_title(self):
+        page = '<head><title>Real SEO Title</title></head><body>' \
+               '<svg><title>Search</title></svg><svg><title>Toggle Menu</title></svg></body>'
+        report = audit(page, "https://example.org/")
+        self.assertEqual(report["title"], "Real SEO Title")
 
 
 class ReportTests(unittest.TestCase):

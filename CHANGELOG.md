@@ -13,6 +13,7 @@
 ### Improved
 
 - Detection of selected SEO metadata and clearer network error handling.
+- Exclude SVG icon titles from the page title and record H1 heading texts for easier debugging.
 - Basic CSV formula-injection protection for exported page data.
 - Documentation for responsible crawling and report formats.
 
