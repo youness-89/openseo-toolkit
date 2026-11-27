@@ -20,8 +20,8 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/chemtakdp-byte/openseo-toolkit"
-Issues = "https://github.com/chemtakdp-byte/openseo-toolkit/issues"
+Homepage = "https://github.com/youness-89/openseo-toolkit"
+Issues = "https://github.com/youness-89/openseo-toolkit/issues"
 
 [project.scripts]
 openseo = "openseo:main"
