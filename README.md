@@ -1,6 +1,6 @@
 # OpenSEO Toolkit
 
-[![Tests](https://github.com/chemtakdp-byte/openseo-toolkit/actions/workflows/tests.yml/badge.svg)](https://github.com/chemtakdp-byte/openseo-toolkit/actions/workflows/tests.yml)
+[![Tests](https://github.com/youness-89/openseo-toolkit/actions/workflows/tests.yml/badge.svg)](https://github.com/youness-89/openseo-toolkit/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 OpenSEO Toolkit is a small, **free and open-source** SEO audit CLI for website owners and developers, including WordPress users. It analyzes server-rendered HTML with Python's standard library. **No API keys or paid services required.**
@@ -26,7 +26,7 @@ Python 3.9 or later. Windows, macOS and Linux are supported wherever Python runs
 Clone the repository:
 
 ```bash
-git clone https://github.com/chemtakdp-byte/openseo-toolkit.git
+git clone https://github.com/youness-89/openseo-toolkit.git
 cd openseo-toolkit
 python openseo.py https://example.com
 ```
@@ -100,7 +100,7 @@ GitHub Actions also runs tests on Python 3.10, 3.11, 3.12 and 3.13 after pushes 
 
 ### Run an audit without installing Python
 
-Repository maintainers can use the [**Manual website audit** workflow](https://github.com/chemtakdp-byte/openseo-toolkit/actions/workflows/site-audit.yml):
+Repository maintainers can use the [**Manual website audit** workflow](https://github.com/youness-89/openseo-toolkit/actions/workflows/site-audit.yml):
 
 1. Select **Run workflow** on the default branch.
 2. Enter the public website URL you have permission to audit and choose 5, 10 or 20 pages.
